@@ -1,0 +1,173 @@
+:root {
+  --bg-card: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --accent: #6366f1; /* Adjusted accent to match violet theme */
+  --accent-hover: #4f46e5;
+  --border: #e2e8f0;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --radius: 16px;
+  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* New Violet Gradient matching the image */
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+.app-wrapper {
+  max-width: 680px;
+  margin: 4rem auto;
+  padding: 0 1.5rem;
+}
+
+.app-header {
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #ffffff; /* Changed to white for better contrast on violet */
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  margin-bottom: 0.5rem;
+}
+
+.app-header p {
+  color: rgba(255, 255, 255, 0.9); /* White text for description */
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+/* Form & Input */
+.task-form {
+  display: flex;
+  gap: 0.75rem;
+  background: var(--bg-card);
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg); /* Stronger shadow to pop off gradient */
+  border: none;
+  transition: var(--transition);
+}
+
+.task-input {
+  flex: 1;
+  padding: 1rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 1rem;
+  background: #f8fafc;
+  outline: none;
+  transition: var(--transition);
+}
+
+.task-input:focus {
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(118, 75, 162, 0.4); /* Violet focus ring */
+}
+
+.task-input::placeholder { color: #94a3b8; }
+
+.add-btn {
+  padding: 0 1.5rem;
+  background: linear-gradient(to right, #667eea, #764ba2); /* Gradient button */
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 6px rgba(118, 75, 162, 0.3);
+}
+
+.add-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(118, 75, 162, 0.4);
+}
+
+/* Task List */
+.task-section { margin-top: 2.5rem; }
+
+.task-count {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 1rem;
+  font-weight: 600;
+  padding-left: 0.25rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: rgba(255, 255, 255, 0.9); /* Semi-transparent white */
+  border-radius: var(--radius);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  box-shadow: var(--shadow-sm);
+}
+
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.task-item {
+  background: var(--bg-card);
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  animation: slideUp 0.3s ease-out;
+  transition: var(--transition);
+}
+
+.task-item:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.task-indicator {
+  width: 10px;
+  height: 10px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px rgba(118, 75, 162, 0.4);
+}
+
+.task-text {
+  flex: 1;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .app-wrapper { margin: 2rem auto; }
+  .app-header h1 { font-size: 2rem; }
+  .task-form { flex-direction: column; gap: 0.5rem; }
+  .add-btn { width: 100%; padding: 1rem; }
+}
